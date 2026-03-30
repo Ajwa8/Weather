@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherInformation</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <span class="logo-icon">⛈</span>
+      <span class="logo-text">WEATHER</span>
+    </a>
+    <nav>
+      <button class="nav-btn active" data-view="view1">01 / Explorer</button>
+      <button class="nav-btn" data-view="view2">02 / Precipitation</button>
+      <button class="nav-btn" data-view="view3">03 / Wind</button>
+    </nav>
+    <div class="location-wrapper">
+      <div class="location-search-row">
+        <input type="text" id="locationSearch" placeholder="Search location…" autocomplete="off" />
+        <button class="loc-search-btn" id="locationSearchBtn">🔍</button>
+      </div>
+      <div class="location-dropdown" id="locationDropdown"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div id="view1" class="view active">
+    <div class="view-header">
+      <div class="view-title-group">
+        <div class="view-number">View 01 — Data Explorer</div>
+        <h1 class="view-title">Weather <span>Reports </span></h1>
+        <div class="view-location">📍 <span id="currentLocation">Tampere, Finland</span></div>
+      </div>
+    </div>
+    <div class="controls-bar">
+      <div class="control-group">
+        <label class="control-label">Measurement</label>
+        <select id="v1MeasureSelect"></select>
+      </div>
+      <div class="control-group">
+        <label class="control-label">Start Date</label>
+        <input type="date" id="v1StartDate" />
+      </div>
+      <div class="control-group">
+        <label class="control-label">End Date</label>
+        <input type="date" id="v1EndDate" />
+      </div>
+      <button class="btn-reset" id="v1ResetDate">↺ Reset Dates</button>
+    </div>
+    <div id="v1Error" class="error-msg"></div>
+    <div id="v1Loading" class="loading-overlay">
+      <div class="spinner"></div><span>Fetching data…</span>
+    </div>
+    <div class="view-grid-v1">
+      <div class="card">
+        <div class="card-title"><span class="card-title-dot"></span>Hourly Readings</div>
+        <div class="table-wrap">
+          <table id="v1Table">
+            <thead><tr><th>#</th><th>Timestamp</th><th>Temp</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="card-title-dot"></span>Trend Line</div>
+        <div class="chart-wrap"><canvas id="v1Chart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view2" class="view">
+    <div class="view-header">
+      <div class="view-title-group">
+        <div class="view-number">View 02 — Precipitation Analysis</div>
+        <h1 class="view-title">Precipitation <span>Data</span></h1>
+        <div class="view-location">📍 <span id="currentLocation2">Loading…</span></div>
+      </div>
+    </div>
+    <div class="controls-bar">
+      <div class="control-group">
+        <label class="control-label">Measurement</label>
+        <select id="v2MeasureSelect"></select>
+      </div>
+      <div class="control-group">
+        <label class="control-label">Timeperiod</label>
+        <div class="ts-btn-group" id="v2Timespans"></div>
+      </div>
+    </div>
+    <div id="v2Error" class="error-msg"></div>
+    <div id="v2Loading" class="loading-overlay">
+      <div class="spinner"></div><span>Fetching data…</span>
+    </div>
+    <div class="view-grid section-gap">
+      <div class="card">
+        <div class="card-title"><span class="card-title-dot"></span>Hourly Readings</div>
+        <div class="table-wrap">
+          <table id="v2Table">
+            <thead><tr><th>#</th><th>Timestamp</th><th>Value</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="card-title-dot"></span>Bar Chart</div>
+        <div class="chart-wrap"><canvas id="v2Chart"></canvas></div>
+      </div>
+    </div>
+    <div class="stats-section">
+      <div class="stats-section-title">Statistical Analysis — 7-Day</div>
+      <div class="stats-grid" id="v2Stats"></div>
+    </div>
+  </div>
+
+  <div id="view3" class="view">
+    <div class="view-header">
+      <div class="view-title-group">
+        <div class="view-number">View 3 — Wind Analysis</div>
+        <h1 class="view-title">Wind Speed <span>Data</span></h1>
+        <div class="view-location">📍 <span id="currentLocation3">Loading…</span></div>
+      </div>
+    </div>
+    <div class="controls-bar">
+      <div class="control-group">
+        <label class="control-label">Measurement</label>
+        <select id="v3MeasureSelect"></select>
+      </div>
+      <div class="control-group">
+        <label class="control-label">Timespan</label>
+        <div class="ts-btn-group" id="v3Timespans"></div>
+      </div>
+    </div>
+    <div id="v3Error" class="error-msg"></div>
+    <div id="v3Loading" class="loading-overlay">
+      <div class="spinner"></div><span>Fetching data…</span>
+    </div>
+    <div class="view-grid section-gap">
+      <div class="card">
+        <div class="card-title"><span class="card-title-dot"></span>Hourly Readings</div>
+        <div class="table-wrap">
+          <table id="v3Table">
+            <thead><tr><th>#</th><th>Timestamp</th><th>Value</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="card-title-dot"></span>Line Chart</div>
+        <div class="chart-wrap"><canvas id="v3Chart"></canvas></div>
+      </div>
+    </div>
+    <div class="stats-section">
+      <div class="stats-section-title">Weather Analysis — 7-Day</div>
+      <div class="stats-grid" id="v3Stats"></div>
+    </div>
+  </div>
+
+</main>
+
+<script src="statistics.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
